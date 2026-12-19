@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b29">
+<meta name="description" content="Scientific Intelligence makes science approachable through play, open tools, and creative technology.">
+<title>Scientific Intelligence — Science for everyone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header wrap">
+  <a class="brand" href="#top" aria-label="Scientific Intelligence home">
+    <span>Scientific Intelligence</span>
+  </a>
+  <nav aria-label="Main navigation"><a href="#mission">Mission</a><a href="#projects">Projects</a><a class="nav-link" href="https://github.com/Scientific-Intelligence">GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="top">
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="signal"></span> SCIENCE FOR EVERYONE</p>
+    <h1 id="hero-title">Discover science<br>through <em>play.</em></h1>
+    <p class="intro">We build games, tools, and experiences that help anyone explore scientific ideas and take part in discovery.</p>
+    <a class="button" href="#projects">Explore our projects <span aria-hidden="true">↗</span></a>
+  </div>
+  <figure class="gallery" aria-label="QuMol gameplay screenshots">
+    <img src="images/methane.webp" alt="A 3D methane molecule above QuMol’s atom and bond controls">
+    <img hidden src="images/score.webp" alt="QuMol awards 1,050 points for building methane">
+    <img hidden src="images/guide.webp" alt="The chemistry guide explains hydrogen and how atoms form bonds">
+    <img hidden src="images/puzzle.webp" alt="A molecular puzzle with three atoms and a Check button">
+    <figcaption>
+      <a href="https://qumol.xyz">Play QuMol ↗</a>
+      <div class="controls" hidden>
+        <button type="button" aria-label="Previous screenshot">←</button>
+        <span aria-live="polite" aria-atomic="true">1 / 4</span>
+        <button type="button" aria-label="Next screenshot">→</button>
+      </div>
+    </figcaption>
+  </figure>
+</section>
+<section class="mission" id="mission">
+  <div class="wrap mission-inner">
+    <div><p class="eyebrow">OUR MISSION</p><h2>Science is for everyone.</h2></div>
+    <p>Curiosity is the starting point. We want to lower the barriers to learning and doing science, welcoming people of every background to learn by experimenting, playing, and contributing.</p>
+  </div>
+</section>
+<section class="projects wrap" id="projects">
+  <p class="eyebrow">EXPLORE</p><h2>Projects &amp; people</h2>
+  <div class="cards">
+    <a class="card" href="https://qumol.xyz">
+      <span class="card-icon molecule" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M10 12l19 4-11 15z"/><circle cx="10" cy="12" r="4"/><circle cx="29" cy="16" r="4"/><circle cx="18" cy="31" r="4"/></svg></span>
+      <span class="card-title">QuMol <span aria-hidden="true">↗</span></span>
+      <span class="card-description">Explore the quantum world by building molecules in a game.</span>
+      <span class="card-url">qumol.xyz</span>
+    </a>
+    <article class="card" aria-labelledby="bots-title">
+      <span class="card-icon bots" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="6" y="12" width="28" height="21" rx="7"/><path d="M20 12V8 M14 20v3 M26 20v3 M16 27q4 3 8 0"/><circle cx="20" cy="6" r="2"/></svg></span>
+      <h3 class="card-title" id="bots-title">CuriousBots</h3>
+      <p class="card-description">Meet autonomous bots that explore the physical world and respond to their surroundings. You’ll be able to interact with them along the way.</p>
+      <span class="card-url">Upcoming project</span>
+    </article>
+    <a class="card" href="https://keceli.github.io">
+      <span class="card-icon portfolio" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M10 8h20v24H10z M15 15h10 M15 21h10 M15 27h6"/></svg></span>
+      <span class="card-title">Research portfolio <span aria-hidden="true">↗</span></span>
+      <span class="card-description">Murat Keçeli’s work in AI, high-performance computing, and quantum chemistry.</span>
+      <span class="card-url">keceli.github.io</span>
+    </a>
+    <a class="card" href="https://github.com/Scientific-Intelligence">
+      <span class="card-icon code" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M15 12l-8 8 8 8 M25 12l8 8-8 8 M23 8l-6 24"/></svg></span>
+      <span class="card-title">GitHub <span aria-hidden="true">↗</span></span>
+      <span class="card-description">Visit the Scientific Intelligence organization on GitHub.</span>
+      <span class="card-url">Scientific-Intelligence</span>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="wrap"><span>© <span id="year">2026</span> Scientific Intelligence LLC</span><a href="#top">Back to top ↑</a></footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+  const shots = document.querySelectorAll('.gallery img');
+  const controls = document.querySelector('.controls');
+  let current = 0;
+  function step(delta) {
+    shots[current].hidden = true;
+    current = (current + delta + shots.length) % shots.length;
+    shots[current].hidden = false;
+    controls.querySelector('span').textContent = (current + 1) + ' / ' + shots.length;
+  }
+  controls.querySelector('button:first-child').onclick = () => step(-1);
+  controls.querySelector('button:last-child').onclick = () => step(1);
+  controls.hidden = false;
+</script>
+</body>
+</html>
