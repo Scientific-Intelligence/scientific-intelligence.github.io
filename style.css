@@ -19,3 +19,5 @@
 .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .card-links a{border:1px solid #455768;border-radius:8px;padding:8px 13px;font-size:13px;font-weight:600}
 .card-links a:hover{color:var(--mint);border-color:currentColor}
+nav a[aria-current]{color:var(--mint)}
+.about{padding-top:64px}.about h1{font-size:clamp(40px,5vw,68px)}.about .intro{max-width:680px;margin-bottom:0}
