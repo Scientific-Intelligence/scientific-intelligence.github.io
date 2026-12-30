@@ -14,3 +14,8 @@
 @media(max-width:760px){.wrap{width:calc(100% - 36px)}.site-header{height:auto;min-height:74px;gap:12px;flex-wrap:wrap;padding-block:14px}.brand{font-size:17px}nav{gap:16px;font-size:13px}.nav-link{padding:5px 9px}.hero{grid-template-columns:1fr;gap:26px;padding-block:38px;min-height:0}.gallery{justify-self:center}.mission-inner{grid-template-columns:1fr;gap:12px;padding-block:28px}.cards{grid-template-columns:1fr}.card{min-height:0}.projects{padding-block:35px}.intro{margin-bottom:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 .cards > .card:last-child:nth-child(odd){grid-column:1/-1}
+
+.agents{background:#203a49;color:#82cfe9}.protein{background:#452e3b;color:#f2a9c4}
+.card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.card-links a{border:1px solid #455768;border-radius:8px;padding:8px 13px;font-size:13px;font-weight:600}
+.card-links a:hover{color:var(--mint);border-color:currentColor}
